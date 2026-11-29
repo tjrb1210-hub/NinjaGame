@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Fill the Gaps</title>
+    <link rel="stylesheet" href="css/fill-gaps.css">
+</head>
+<body>
+
+    <main class="game-shell">
+        <header class="top-bar">
+            <a href="index.html" class="back-link">← MAIN MENU</a>
+            <div class="game-number">CHALLENGE 06 / 07</div>
+        </header>
+
+        <section class="heading">
+            <div class="ninja" aria-hidden="true">🥷</div>
+            <p class="eyebrow">NINJAGAME ARCADE</p>
+            <h1>FILL THE <span>GAPS</span></h1>
+            <p class="subtitle">Complete the sentence. Choose wisely.</p>
+        </section>
+
+        <section class="scoreboard">
+            <div class="stat">
+                <span class="stat-label">SCORE</span>
+                <span class="stat-value" id="score">000</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">TIME</span>
+                <span class="stat-value" id="timer">60</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">LIVES</span>
+                <span class="stat-value lives" id="lives">♥ ♥ ♥</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">STREAK</span>
+                <span class="stat-value" id="streak">0</span>
+            </div>
+        </section>
+
+        <section class="game-panel">
+            <div class="round-label" id="round-label">READY?</div>
+
+            <div class="sentence-card">
+                <p class="instruction" id="instruction">
+                    Choose the word that best completes the sentence.
+                </p>
+                <div class="sentence" id="sentence">
+                    Your challenge is waiting...
+                </div>
+            </div>
+
+            <div class="answers" id="answers">
+                <button class="answer" disabled>OPTION A</button>
+                <button class="answer" disabled>OPTION B</button>
+                <button class="answer" disabled>OPTION C</button>
+                <button class="answer" disabled>OPTION D</button>
+            </div>
+
+            <div class="feedback" id="feedback">
+                Press START when you're ready.
+            </div>
+
+            <button class="start-button" id="start-button">START GAME</button>
+        </section>
+
+        <footer class="footer">
+            <span>THINK FAST. LEARN FASTER.</span>
+            <span>DATA: ENGLISHCUE · CC BY 4.0</span>
+        </footer>
+    </main>
+
+    <script src="js/fill-gaps.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --pink: #F20B83;
+    --blue: #142B78;
+    --yellow: #E8BD27;
+    --green: #356B45;
+    --dark: #171717;
+    --white: #FFFFFF;
+    --grey: #777777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 22px;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Roboto Mono', monospace;
+}
+
+button {
+    font: inherit;
+}
+
+.game-shell {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.back-link {
+    color: var(--yellow);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.back-link:hover {
+    color: var(--pink);
+}
+
+.game-number {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.ninja {
+    font-size: 42px;
+    margin-bottom: 12px;
+    animation: ninja-bob 2s ease-in-out infinite;
+}
+
+@keyframes ninja-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+h1 {
+    margin: 12px 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(22px, 4vw, 38px);
+    line-height: 1.5;
+}
+
+h1 span {
+    color: var(--pink);
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 14px 8px;
+    background: #242424;
+    border: 1px solid #393939;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--yellow);
+}
+
+.lives {
+    color: var(--pink);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.game-panel {
+    padding: clamp(18px, 4vw, 38px);
+    background: #222;
+    border: 2px solid var(--blue);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 0 #0c1945;
+}
+
+.round-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    background: var(--blue);
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+}
+
+.sentence-card {
+    min-height: 175px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px;
+    background: #171717;
+    border: 1px solid #444;
+    border-radius: 8px;
+}
+
+.instruction {
+    margin: 0 0 22px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.sentence {
+    font-size: clamp(19px, 3vw, 27px);
+    line-height: 1.7;
+    font-weight: 700;
+}
+
+.gap {
+    display: inline-block;
+    min-width: 105px;
+    margin: 0 5px;
+    padding: 0 8px 4px;
+    color: var(--yellow);
+    border-bottom: 3px solid var(--pink);
+    text-align: center;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.answer {
+    min-height: 58px;
+    padding: 14px;
+    background: var(--blue);
+    border: 2px solid #28459c;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.12s, border-color 0.12s;
+}
+
+.answer:not(:disabled):hover {
+    transform: translateY(-3px);
+    background: var(--pink);
+    border-color: var(--pink);
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.answer.correct {
+    background: var(--green);
+    border-color: #5da36d;
+    opacity: 1;
+}
+
+.answer.wrong {
+    background: #9e1d35;
+    border-color: #e33b5b;
+    opacity: 1;
+}
+
+.feedback {
+    min-height: 30px;
+    margin: 20px 0 10px;
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.start-button {
+    margin-top: 8px;
+    padding: 16px 30px;
+    background: var(--pink);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #97004d;
+    transition: transform 0.12s;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+}
+
+.start-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #97004d;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px;
+    }
+
+    .scoreboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .sentence-card {
+        padding: 18px 12px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .game-number {
+        font-size: 8px;
+    }
+}

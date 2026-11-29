@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Name 5</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/name-five.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <div class="logo">忍 NINJAGAME</div>
+            <a class="nf-back" href="index.html">CHALLENGE 01 ↗</a>
+        </header>
+
+        <section class="game-card nf-card">
+
+            <div class="nf-heading">
+                <div>
+                    <p class="eyebrow">CHALLENGE 02</p>
+                    <h1>Name 5<span>!</span></h1>
+                    <p class="subtitle">Think fast. Name five things. Beat the clock.</p>
+                </div>
+
+                <div class="nf-score">
+                    <span>SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+            </div>
+
+            <div class="nf-stats">
+                <div class="nf-stat">
+                    <span>TIME LEFT</span>
+                    <strong id="timer">45</strong>
+                </div>
+                <div class="nf-stat">
+                    <span>ANSWERS</span>
+                    <strong id="progress">0/5</strong>
+                </div>
+            </div>
+
+            <div class="nf-progress-track">
+                <div id="progress-bar"></div>
+            </div>
+
+            <div class="nf-arena">
+                <div class="nf-ninja">忍</div>
+                <p class="nf-instruction">YOUR CATEGORY IS...</p>
+                <h2 id="category">Loading...</h2>
+                <p id="category-hint">Enter five different answers below.</p>
+            </div>
+
+            <form id="answer-form" class="nf-form">
+                <input
+                    type="text"
+                    id="answer-input"
+                    placeholder="Type an answer..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="submit-button">SUBMIT ↗</button>
+            </form>
+
+            <p id="feedback" class="nf-feedback">Your challenge starts now!</p>
+
+            <div class="nf-answers">
+                <div class="nf-answer-heading">
+                    <span>YOUR ANSWERS</span>
+                    <span id="answer-count">0 OF 5</span>
+                </div>
+                <div id="answer-list" class="nf-answer-list">
+                    <span class="nf-empty">Your answers will appear here...</span>
+                </div>
+            </div>
+
+            <div id="result-panel" class="nf-result" hidden>
+                <h2 id="result-title">CHALLENGE COMPLETE!</h2>
+                <p id="result-message"></p>
+                <button id="next-button" class="nf-next">NEXT CATEGORY ↻</button>
+            </div>
+
+        </section>
+
+        <footer>NINJAGAME · TRAIN YOUR ENGLISH · MASTER THE WORDS</footer>
+
+    </main>
+
+    <script src="js/name-five.js"></script>
+</body>
+</html>

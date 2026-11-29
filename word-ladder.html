@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Word Ladder</title>
+    <link rel="stylesheet" href="css/word-ladder.css">
+</head>
+<body>
+
+    <main class="game-shell">
+
+        <header class="game-header">
+            <a href="index.html" class="back-link">← BACK TO NINJAGAME</a>
+            <div class="game-number">CHALLENGE 03 / 07</div>
+            <h1>WORD <span>LADDER</span></h1>
+            <p class="subtitle">One letter at a time. Reach the target.</p>
+        </header>
+
+        <section class="game-stats">
+            <div class="stat-box">
+                <span class="stat-label">TIME</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">MOVES</span>
+                <strong id="moves">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">SCORE</span>
+                <strong id="score">100</strong>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <span class="instruction-icon">!</span>
+            <p>
+                Change <strong>one letter</strong> at a time.
+                Every word must be real. Reach the target using as
+                few moves as possible.
+            </p>
+        </section>
+
+        <section class="target-panel">
+            <div>
+                <span class="target-label">YOUR DESTINATION</span>
+                <div id="target-word" class="target-word">----</div>
+            </div>
+            <div class="target-symbol">◆</div>
+        </section>
+
+        <section class="platform-section">
+
+            <div class="platform-heading">
+                <span>THE CLIMB</span>
+                <span id="level-label">B1 LEVEL</span>
+            </div>
+
+            <div id="ladder-viewport" class="ladder-viewport">
+                <div id="ladder-track" class="ladder-track">
+
+                    <div class="platform-row start-platform">
+                        <span class="platform-label">START</span>
+                        <span id="start-word" class="platform-word">----</span>
+                    </div>
+
+                </div>
+
+                <div id="ninja" class="ninja">
+                    <svg class="ninja-sprite" viewBox="0 0 64 64"
+                         xmlns="http://www.w3.org/2000/svg"
+                         shape-rendering="crispEdges"
+                         aria-label="Pixel ninja">
+                        <rect x="22" y="5" width="25" height="8" fill="#171717"/>
+                        <rect x="17" y="13" width="34" height="21" fill="#171717"/>
+                        <rect x="20" y="18" width="28" height="10" fill="#FFFFFF"/>
+                        <rect x="25" y="20" width="5" height="4" fill="#171717"/>
+                        <rect x="39" y="20" width="5" height="4" fill="#171717"/>
+                        <rect x="13" y="12" width="9" height="6" fill="#F20B83"/>
+                        <rect x="47" y="12" width="12" height="5" fill="#F20B83"/>
+                        <rect x="52" y="17" width="10" height="5" fill="#F20B83"/>
+                        <rect x="21" y="34" width="27" height="13" fill="#142B78"/>
+                        <rect x="17" y="43" width="12" height="13" fill="#171717"/>
+                        <rect x="38" y="43" width="12" height="13" fill="#171717"/>
+                        <rect x="11" y="53" width="18" height="7" fill="#171717"/>
+                        <rect x="37" y="53" width="18" height="7" fill="#171717"/>
+                        <rect x="8" y="34" width="12" height="8" fill="#171717"/>
+                        <rect x="46" y="34" width="12" height="8" fill="#171717"/>
+                        <rect x="25" y="35" width="18" height="5" fill="#E8BD27"/>
+                    </svg>
+                    <span class="ninja-shadow"></span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="answer-section">
+            <label for="word-input">YOUR NEXT WORD</label>
+
+            <form id="word-form" autocomplete="off">
+                <input
+                    id="word-input"
+                    type="text"
+                    maxlength="8"
+                    placeholder="TYPE A WORD"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                >
+                <button type="submit" id="submit-button">JUMP!</button>
+            </form>
+
+            <p id="feedback" class="feedback">
+                Find your first step.
+            </p>
+
+            <div class="word-history">
+                <span class="history-label">YOUR ROUTE</span>
+                <div id="word-history" class="history-words"></div>
+            </div>
+        </section>
+
+        <section id="result-panel" class="result-panel" hidden>
+            <div id="result-icon" class="result-icon">★</div>
+            <h2 id="result-title">VICTORY!</h2>
+            <p id="result-message"></p>
+            <button id="restart-button" class="restart-button">
+                PLAY AGAIN
+            </button>
+        </section>
+
+        <footer class="game-footer">
+            <span>NINJAGAME</span>
+            <span>THINK FAST. MOVE SMART.</span>
+        </footer>
+
+    </main>
+
+    <script src="js/dictionary.js"></script>
+    <script src="js/word-ladder.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+.nf-back {
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nf-back:hover {
+    color: var(--yellow);
+}
+
+.nf-card {
+    max-width: 100%;
+}
+
+.nf-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 3px solid var(--dark);
+    padding-bottom: 25px;
+}
+
+.nf-heading h1 {
+    font-size: clamp(38px, 6vw, 58px);
+}
+
+.nf-heading h1 span {
+    color: var(--pink);
+}
+
+.nf-score {
+    background: var(--yellow);
+    border: 3px solid var(--dark);
+    padding: 12px 20px;
+    min-width: 110px;
+    text-align: center;
+}
+
+.nf-score span,
+.nf-stat span {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nf-score strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 5px;
+}
+
+.nf-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.nf-stat {
+    background: #F0F0F0;
+    border: 2px solid var(--dark);
+    padding: 12px 20px;
+    min-width: 120px;
+}
+
+.nf-stat strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 5px;
+}
+
+#timer {
+    color: var(--pink);
+}
+
+.nf-progress-track {
+    height: 13px;
+    background: #E5E5E5;
+    border: 2px solid var(--dark);
+    margin-top: 15px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s;
+}
+
+.nf-arena {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 30px;
+    border: 3px solid var(--dark);
+    box-shadow: 6px 6px 0 var(--pink);
+}
+
+.nf-ninja {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: var(--pink);
+    border: 3px solid white;
+    color: white;
+    font-family: monospace;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.nf-instruction {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.nf-arena h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin: 15px 0;
+    text-transform: uppercase;
+}
+
+.nf-arena > p:last-child {
+    color: #E0E0E0;
+    font-size: 14px;
+}
+
+.nf-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.nf-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 3px solid var(--dark);
+    font-size: 16px;
+    font-weight: 700;
+    outline: none;
+}
+
+.nf-form input:focus {
+    border-color: var(--pink);
+}
+
+.nf-form button,
+.nf-next {
+    background: var(--pink);
+    color: white;
+    border: 3px solid var(--dark);
+    padding: 0 25px;
+    font-weight: 900;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.nf-form button:hover,
+.nf-next:hover {
+    background: var(--blue);
+}
+
+.nf-feedback {
+    min-height: 25px;
+    text-align: center;
+    font-weight: 900;
+    margin: 18px 0;
+}
+
+.nf-answers {
+    background: #F0F0F0;
+    border: 3px solid var(--dark);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.nf-answer-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.nf-answer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 38px;
+}
+
+.nf-answer {
+    background: var(--green);
+    color: white;
+    border: 2px solid var(--dark);
+    padding: 9px 14px;
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+.nf-empty {
+    color: #777;
+    font-size: 13px;
+}
+
+.nf-result {
+    text-align: center;
+    background: var(--yellow);
+    border: 3px solid var(--dark);
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.nf-result h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.nf-result p {
+    font-weight: 700;
+}
+
+.nf-next {
+    padding: 14px 22px;
+    min-height: 48px;
+}
+
+@media (max-width: 600px) {
+    .nf-heading {
+        align-items: flex-start;
+    }
+
+    .nf-score {
+        min-width: 75px;
+        padding: 10px;
+    }
+
+    .nf-score strong {
+        font-size: 25px;
+    }
+
+    .nf-form {
+        flex-direction: column;
+    }
+
+    .nf-form button {
+        min-height: 48px;
+    }
+
+    .nf-stat {
+        min-width: 105px;
+    }
+}

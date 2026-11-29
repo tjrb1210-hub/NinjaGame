@@ -1,0 +1,122 @@
+/* =====================================
+   NINJAGAME — ARCADE EDITION
+   Shared visual theme
+===================================== */
+
+:root {
+    /* Core palette */
+    --pink: #F20B83;
+    --blue: #142B78;
+    --green: #356B45;
+    --yellow: #E8BD27;
+    --dark: #171717;
+    --white: #FFFFFF;
+
+    /* Backgrounds */
+    --page-bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-dark: #142B78;
+
+    /* Text */
+    --text-main: #171717;
+    --text-light: #FFFFFF;
+    --text-muted: #777777;
+
+    /* Actions */
+    --action: #F20B83;
+    --action-hover: #D90070;
+    --success: #356B45;
+    --warning: #E8BD27;
+    --danger: #F20B83;
+
+    /* Borders and shadows */
+    --border: #142B78;
+    --shadow: 5px 5px 0 #142B78;
+
+    /* Typography */
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-main: 'Roboto Mono', monospace;
+
+    /* Shape */
+    --radius: 8px;
+}
+
+/* Universal foundation */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-family: var(--font-main);
+}
+
+/* Shared buttons */
+
+button,
+.primary-button,
+.play-button {
+    background: var(--pink);
+    color: var(--white);
+    border: 2px solid var(--dark);
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.primary-button:hover,
+.play-button:hover {
+    background: var(--yellow);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* Shared panels */
+
+.game-panel,
+.panel,
+.card {
+    border-radius: var(--radius);
+}
+
+/* Shared status colours */
+
+.correct,
+.success,
+.positive {
+    color: var(--green);
+}
+
+.incorrect,
+.error,
+.negative {
+    color: var(--pink);
+}
+
+.score,
+.highlight,
+.reward {
+    color: var(--yellow);
+}
+
+/* Shared headings */
+
+h1,
+h2,
+h3 {
+    color: var(--blue);
+}
+
+/* Selection and focus */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}

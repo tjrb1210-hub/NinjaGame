@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Slice the Grammar</title>
+    <link rel="stylesheet" href="css/slice-grammar.css">
+</head>
+<body>
+
+    <main class="game-shell">
+
+        <header class="game-header">
+            <a href="index.html" class="back-link">← NINJAGAME</a>
+            <span class="challenge-number">CHALLENGE 05 / 07</span>
+        </header>
+
+        <section class="title-area">
+            <div>
+                <p class="eyebrow">THE GRAMMAR ARCADE</p>
+                <h1>SLICE THE<br><span>GRAMMAR.</span></h1>
+            </div>
+            <div class="level-tag">B1 LEVEL</div>
+        </section>
+
+        <section class="scoreboard">
+            <div class="stat">
+                <span class="stat-label">SCORE</span>
+                <strong id="score">0000</strong>
+            </div>
+            <div class="stat timer-stat">
+                <span class="stat-label">TIME</span>
+                <strong id="timer">60</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">COMBO</span>
+                <strong id="combo">x1</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">LIVES</span>
+                <strong id="lives">♥ ♥ ♥</strong>
+            </div>
+        </section>
+
+        <section class="mission-panel">
+            <div class="mission-icon">✦</div>
+            <div>
+                <span class="mission-label">YOUR TARGET</span>
+                <h2 id="target-category">NOUNS</h2>
+                <p id="mission-instruction">Slice the nouns. Avoid everything else!</p>
+            </div>
+            <div class="mission-level" id="round-label">ROUND 1</div>
+        </section>
+
+        <section class="arena-wrapper">
+            <canvas id="game-canvas"></canvas>
+
+            <div class="start-overlay" id="start-overlay">
+                <div class="overlay-content">
+                    <div class="pixel-symbol">⚔</div>
+                    <p class="overlay-kicker">READY YOUR BLADE</p>
+                    <h2>SLICE<br>OR BE SLICED.</h2>
+                    <p class="overlay-description">
+                        Slice the grammatical targets.<br>
+                        Avoid red herrings and bombs.
+                    </p>
+                    <button id="start-button">START GAME</button>
+                    <span class="controls-hint">CLICK + DRAG TO SLICE</span>
+                </div>
+            </div>
+
+            <div class="game-message" id="game-message"></div>
+        </section>
+
+        <footer class="game-footer">
+            <div class="footer-item">
+                <span class="footer-dot pink"></span>
+                <span>SLICE THE TARGET</span>
+            </div>
+            <div class="footer-item">
+                <span class="footer-dot yellow"></span>
+                <span>AVOID RED HERRINGS</span>
+            </div>
+            <div class="footer-item">
+                <span class="footer-dot red"></span>
+                <span>NEVER SLICE BOMBS</span>
+            </div>
+        </footer>
+
+        <section class="result-overlay" id="result-overlay">
+            <div class="result-card">
+                <p class="eyebrow">GAME OVER</p>
+                <h2 id="result-title">NICE WORK.</h2>
+                <p class="result-score-label">FINAL SCORE</p>
+                <strong id="final-score">0000</strong>
+                <p id="result-description"></p>
+                <button id="restart-button">PLAY AGAIN</button>
+            </div>
+        </section>
+
+        <p class="attribution">
+            Vocabulary data: EnglishCue, CC BY 4.0.
+            <a href="https://englishcue.app/datasets" target="_blank" rel="noopener">Dataset source</a>.
+        </p>
+
+    </main>
+
+    <script src="js/slice-grammar.js"></script>
+</body>
+</html>

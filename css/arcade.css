@@ -1,0 +1,549 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --pink: #F20B83;
+    --blue: #142B78;
+    --yellow: #E8BD27;
+    --green: #356B45;
+    --dark: #171717;
+    --white: #FFFFFF;
+    --light: #F5F4F0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+    font-family: 'Roboto Mono', monospace;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 70px;
+    background: var(--dark);
+    color: var(--white);
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 5px solid var(--pink);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+}
+
+.brand-icon {
+    font-size: 25px;
+}
+
+.topbar-label {
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.arcade {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 35px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 410px;
+    background: var(--blue);
+    color: var(--white);
+    margin-top: 30px;
+    padding: 55px 7%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 8px solid var(--green);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 3px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    right: 12%;
+    top: 40px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(25px, 4vw, 43px);
+    line-height: 1.65;
+    letter-spacing: -2px;
+    color: var(--white);
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero-description {
+    max-width: 420px;
+    color: #E1E5F5;
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 15px 0 28px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--pink);
+    color: var(--white);
+    border: 2px solid var(--white);
+    padding: 16px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background: var(--yellow);
+    color: var(--dark);
+    transform: translateY(-3px);
+}
+
+.primary-button span {
+    font-size: 19px;
+}
+
+.ninja-display {
+    position: relative;
+    z-index: 1;
+    width: 260px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.ninja-circle {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 15px;
+    background: var(--pink);
+    border: 8px solid var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 12px 12px 0 var(--green);
+}
+
+.ninja {
+    font-size: 105px;
+    filter: drop-shadow(5px 7px 0 rgba(0,0,0,0.2));
+}
+
+.ninja-caption {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--yellow);
+}
+
+/* MODE SECTION */
+
+.mode-section,
+.practice-section {
+    padding: 65px 0 15px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(17px, 2.5vw, 23px);
+    line-height: 1.7;
+    color: var(--blue);
+}
+
+.section-description {
+    margin-top: 10px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.mode-card {
+    min-height: 230px;
+    padding: 28px;
+    border-radius: 10px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    border: 3px solid var(--dark);
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+}
+
+.practice-mode {
+    background: var(--pink);
+    color: var(--white);
+    box-shadow: 6px 6px 0 var(--blue);
+}
+
+.daily-mode {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 6px 6px 0 var(--yellow);
+    cursor: default;
+}
+
+.mode-icon {
+    font-size: 42px;
+    line-height: 1;
+}
+
+.mode-content {
+    max-width: 360px;
+}
+
+.mode-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+    opacity: 0.9;
+    color: var(--yellow);
+}
+
+.mode-content h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+
+.mode-content > p:not(.mode-tag) {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.mode-link,
+.coming-soon {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mode-link {
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 5px;
+}
+
+.coming-soon {
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 9px 12px;
+}
+
+.daily-stamp {
+    position: absolute;
+    right: 22px;
+    bottom: 17px;
+    width: 76px;
+    height: 76px;
+    border: 3px solid var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 21px;
+    transform: rotate(12deg);
+    color: var(--yellow);
+}
+
+.daily-stamp small {
+    font-size: 7px;
+    margin-top: 5px;
+}
+
+
+/* GAME CARDS */
+
+.practice-section {
+    padding-bottom: 65px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.game-card {
+    min-height: 220px;
+    border: 3px solid var(--dark);
+    border-radius: 8px;
+    padding: 25px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: 0.2s ease;
+    box-shadow: 5px 5px 0 var(--dark);
+}
+
+.game-card:nth-child(4n + 1) {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.game-card:nth-child(4n + 2) {
+    background: var(--pink);
+    color: var(--white);
+}
+
+.game-card:nth-child(4n + 3) {
+    background: var(--green);
+    color: var(--white);
+}
+
+.game-card:nth-child(4n) {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 7px 7px 0 var(--dark);
+}
+
+.game-number {
+    position: absolute;
+    top: 17px;
+    right: 19px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    opacity: 0.75;
+}
+
+.game-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.game-card h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    color: inherit;
+}
+
+.game-card p {
+    color: inherit;
+    opacity: 0.85;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.play-link {
+    color: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: auto;
+    letter-spacing: 1px;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 4px;
+}
+
+/* Keep the seventh tile green, like the third */
+.game-card:nth-child(7) {
+    background: var(--green);
+    color: var(--white);
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 35px 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border-top: 6px solid var(--green);
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.footer p {
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.footer span {
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .hero {
+        padding: 40px;
+    }
+
+    .ninja-display {
+        width: 190px;
+    }
+
+    .ninja-circle {
+        width: 165px;
+        height: 165px;
+    }
+
+    .ninja {
+        font-size: 80px;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .brand {
+        font-size: 10px;
+    }
+
+    .topbar-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .arcade {
+        padding: 0 15px;
+    }
+
+    .hero {
+        margin-top: 15px;
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .ninja-display {
+        display: none;
+    }
+
+    .mode-section,
+    .practice-section {
+        padding-top: 45px;
+    }
+
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mode-card {
+        min-height: 205px;
+        padding: 23px;
+        gap: 15px;
+    }
+
+    .mode-icon {
+        font-size: 32px;
+    }
+
+    .daily-stamp {
+        width: 60px;
+        height: 60px;
+        right: 13px;
+        bottom: 12px;
+        font-size: 16px;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        min-height: 190px;
+    }
+}

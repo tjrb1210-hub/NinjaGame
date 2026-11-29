@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Multiple Choice</title>
+    <link rel="stylesheet" href="css/multiple-choice.css">
+</head>
+<body>
+
+    <main class="game-shell">
+
+        <header class="game-header">
+            <a href="index.html" class="back-link">← BACK TO NINJAGAME</a>
+            <div class="game-number">CHALLENGE 04 / 07</div>
+            <h1>WORD <span>WISDOM</span></h1>
+            <p class="subtitle">Know the word. Find its meaning.</p>
+        </header>
+
+        <section class="stats">
+            <div class="stat-box">
+                <span>TIME</span>
+                <strong id="timer">01:00</strong>
+            </div>
+            <div class="stat-box">
+                <span>QUESTION</span>
+                <strong id="question-number">1/10</strong>
+            </div>
+            <div class="stat-box">
+                <span>SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="question-panel">
+            <div class="question-topline">
+                <span id="category-label">VOCABULARY</span>
+                <span id="level-label">B1 LEVEL</span>
+            </div>
+
+            <p class="question-instruction">What does this word mean?</p>
+
+            <h2 id="question-word">LOADING...</h2>
+
+            <p id="example-sentence" class="example-sentence"></p>
+        </section>
+
+        <section class="answers-section">
+            <div class="answers-heading">CHOOSE THE CORRECT DEFINITION</div>
+
+            <div id="answer-options" class="answer-options"></div>
+
+            <p id="feedback" class="feedback">
+                Choose your answer!
+            </p>
+        </section>
+
+        <section class="bottom-controls">
+            <span id="streak">STREAK: 0</span>
+            <button id="next-button" disabled>NEXT QUESTION →</button>
+        </section>
+
+        <section id="result-panel" class="result-panel" hidden>
+            <div id="result-icon" class="result-icon">★</div>
+            <h2 id="result-title">ROUND COMPLETE!</h2>
+            <p id="result-message"></p>
+            <div class="final-score">
+                <span>FINAL SCORE</span>
+                <strong id="final-score">0</strong>
+            </div>
+            <button id="restart-button">PLAY AGAIN</button>
+        </section>
+
+        <footer class="game-footer">
+            <span>NINJAGAME</span>
+            <span>THINK FAST. THINK SMART.</span>
+        </footer>
+
+    </main>
+
+    <script src="js/multiple-choice.js"></script>
+
+</body>
+</html>

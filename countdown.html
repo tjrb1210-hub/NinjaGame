@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaGame | Countdown</title>
+    <link rel="stylesheet" href="css/countdown.css">
+</head>
+<body>
+<main class="countdown-container">
+
+    <header class="game-header">
+        <a href="index.html" class="back-link">← BACK</a>
+        <div class="game-title">
+            <span class="title-kicker">NINJAGAME CHALLENGE 7</span>
+            <h1>COUNTDOWN</h1>
+        </div>
+        <div class="score-box">
+            <span>SCORE</span>
+            <strong id="score">0</strong>
+        </div>
+    </header>
+
+    <section class="host-area">
+        <div class="ninja-host" id="ninjaHost">🥷</div>
+        <div class="speech-bubble" id="hostMessage">
+            Welcome, word warrior! Choose your nine letters.
+        </div>
+    </section>
+
+    <section class="letter-selection" id="selectionPanel">
+        <h2>BUILD YOUR LETTER BOARD</h2>
+        <p>Choose up to 6 vowels. You need at least 3 consonants.</p>
+
+        <div class="selection-buttons">
+            <button type="button" id="vowelButton" class="vowel-button">
+                <strong>VOWEL</strong>
+                <span>A · E · I · O · U</span>
+            </button>
+            <button type="button" id="consonantButton" class="consonant-button">
+                <strong>CONSONANT</strong>
+                <span>B · C · D · F · G · H...</span>
+            </button>
+        </div>
+
+        <div class="selection-count">
+            <span>VOWELS: <strong id="vowelCount">0</strong> / 6</span>
+            <span>CONSONANTS: <strong id="consonantCount">0</strong> / 9</span>
+        </div>
+    </section>
+
+    <section class="letter-board-section">
+        <div class="board-heading">
+            <h2>YOUR LETTERS</h2>
+            <span id="letterProgress">0 / 9</span>
+        </div>
+        <div class="letter-board" id="letterBoard">
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+            <div class="empty-tile"></div>
+        </div>
+    </section>
+
+    <section class="timer-section" id="timerSection">
+        <div class="timer-heading">
+            <h2>TIME REMAINING</h2>
+            <strong id="timerDisplay">60</strong>
+        </div>
+
+        <div class="hourglass-area">
+            <div class="hourglass" id="hourglass">
+                <div class="glass-frame"></div>
+                <div class="glass-top">
+                    <div class="sand top-sand" id="topSand"></div>
+                </div>
+                <div class="glass-bottom">
+                    <div class="sand bottom-sand" id="bottomSand"></div>
+                </div>
+                <div class="sand-stream" id="sandStream"></div>
+            </div>
+            <div class="hourglass-caption">ONE MINUTE. FIND YOUR WORDS.</div>
+        </div>
+
+        <div class="timer-track">
+            <div class="timer-fill" id="timerFill"></div>
+        </div>
+    </section>
+
+    <section class="answer-section" id="answerSection">
+        <h2>ENTER YOUR WORD</h2>
+        <p>Make as many words as you can from your nine letters.</p>
+
+        <form id="answerForm">
+            <input
+                type="text"
+                id="answerInput"
+                placeholder="Type a word..."
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="9"
+                disabled
+            >
+            <button type="submit" id="submitButton" disabled>SUBMIT</button>
+        </form>
+
+        <div id="answerFeedback" class="feedback" aria-live="polite">
+            Your accepted words will appear below.
+        </div>
+
+        <div class="accepted-words">
+            <div class="accepted-heading">
+                <h3>YOUR WORDS</h3>
+                <span id="wordCount">0 WORDS</span>
+            </div>
+            <div id="acceptedWordList" class="accepted-word-list">
+                <span class="empty-words">Your words will appear here.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section hidden" id="resultsPanel">
+        <h2>TIME'S UP!</h2>
+        <p id="mainResultMessage">Well played, word warrior.</p>
+        <div class="result-stats">
+            <div><strong id="mainWordCount">0</strong><span>WORDS FOUND</span></div>
+            <div><strong id="longestWord">—</strong><span>LONGEST WORD</span></div>
+            <div><strong id="mainRoundPoints">0</strong><span>POINTS EARNED</span></div>
+        </div>
+        <div class="possible-words">
+            <h3>SOME POSSIBLE WORDS</h3>
+            <div id="possibleWords"></div>
+        </div>
+    </section>
+
+    <section class="anagram-section hidden" id="anagramPanel">
+        <div class="anagram-heading">
+            <span class="title-kicker">BONUS ROUND</span>
+            <h2>UNSCRAMBLE IT!</h2>
+            <p>Rearrange the letters to find a valid English word.</p>
+        </div>
+
+        <div class="anagram-timer">
+            <span>TIME</span>
+            <strong id="anagramTimer">30</strong>
+        </div>
+
+        <div class="anagram-letters" id="anagramLetters"></div>
+
+        <form id="anagramForm">
+            <input
+                type="text"
+                id="anagramInput"
+                placeholder="Your answer..."
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="9"
+            >
+            <button type="submit" id="anagramSubmit">SOLVE</button>
+        </form>
+
+        <div id="anagramFeedback" class="feedback" aria-live="polite">
+            You have 30 seconds. Good luck!
+        </div>
+    </section>
+
+    <section class="final-section hidden" id="finalPanel">
+        <h2>ROUND COMPLETE!</h2>
+        <div class="final-score">
+            <span>YOUR FINAL SCORE</span>
+            <strong id="finalScore">0</strong>
+        </div>
+        <p id="finalMessage">Excellent work!</p>
+        <button type="button" id="restartButton">PLAY AGAIN</button>
+    </section>
+
+</main>
+
+<script src="js/dictionary.js"></script>
+<script src="js/countdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;500;700;900&display=swap');
+
+:root {
+    --pink: #F20B83;
+    --blue: #142B78;
+    --yellow: #E8BD27;
+    --green: #356B45;
+    --dark: #171717;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--blue);
+    color: var(--dark);
+    font-family: 'Roboto', sans-serif;
+    padding: 30px 18px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 15px;
+    color: var(--yellow);
+}
+
+.level-label,
+.eyebrow,
+.score-box span,
+.lives-container > span {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.game-card {
+    background: var(--white);
+    border: 5px solid var(--dark);
+    box-shadow: 10px 10px 0 var(--pink);
+    padding: 35px;
+}
+
+.game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--dark);
+    padding-bottom: 25px;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: var(--pink);
+    margin: 0 0 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 0;
+}
+
+.score-box {
+    background: var(--yellow);
+    border: 3px solid var(--dark);
+    padding: 12px 20px;
+    min-width: 105px;
+    text-align: center;
+}
+
+.score-box span {
+    display: block;
+}
+
+.score-box strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 5px;
+}
+
+.game-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 35px;
+    padding-top: 30px;
+}
+
+.ninja-section {
+    background: #F0F0F0;
+    padding: 20px;
+    text-align: center;
+    border: 3px solid var(--dark);
+}
+
+.ninja-stage {
+    background: #E8BD27;
+    min-height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid var(--dark);
+}
+
+.ninja-art {
+    width: 170px;
+    height: 190px;
+    image-rendering: pixelated;
+}
+
+.ninja-part {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.ninja-part.visible {
+    opacity: 1;
+}
+
+.ninja-message {
+    font-weight: 900;
+    margin: 18px 0;
+    min-height: 20px;
+}
+
+.lives-container {
+    text-align: left;
+}
+
+.lives-container > span {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.life-indicators {
+    display: flex;
+    gap: 7px;
+}
+
+.life-indicators span {
+    height: 12px;
+    flex: 1;
+    background: var(--green);
+    border: 2px solid var(--dark);
+}
+
+.life-indicators span.lost {
+    background: var(--pink);
+}
+
+.word-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.word-display {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 35px 0 20px;
+}
+
+.letter-slot {
+    width: 38px;
+    height: 48px;
+    border-bottom: 5px solid var(--blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.game-message {
+    min-height: 24px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.alphabet {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    width: 100%;
+    margin: 15px 0 25px;
+}
+
+.letter-button {
+    border: 2px solid var(--dark);
+    background: white;
+    min-height: 42px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.letter-button:hover:not(:disabled) {
+    background: var(--yellow);
+    transform: translateY(-3px);
+}
+
+.letter-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.letter-button.correct {
+    background: var(--green);
+    color: white;
+}
+
+.letter-button.incorrect {
+    background: var(--pink);
+    color: white;
+}
+
+.restart-button {
+    background: var(--pink);
+    color: white;
+    border: 3px solid var(--dark);
+    padding: 14px 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.15s;
+}
+
+.restart-button:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+}
+
+footer {
+    color: white;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 30px 0;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .game-card {
+        padding: 20px 14px;
+    }
+
+    .game-header {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 10px;
+    }
+
+    .level-label {
+        font-size: 8px;
+        text-align: right;
+    }
+
+    .game-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .game-top {
+        align-items: flex-start;
+    }
+
+    .score-box {
+        padding: 10px;
+        min-width: 75px;
+    }
+
+    .score-box strong {
+        font-size: 25px;
+    }
+
+    .alphabet {
+        gap: 5px;
+    }
+
+    .letter-button {
+        min-height: 38px;
+        font-size: 14px;
+    }
+}
